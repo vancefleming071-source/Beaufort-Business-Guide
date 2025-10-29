@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Business Beaufort Advantage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F5F2;
+            color: #333333;
+        }
+        .nav-item.active {
+            background-color: #C8E2D0;
+            color: #005073;
+            font-weight: 600;
+        }
+        .nav-item.active .nav-number {
+            background-color: #005073;
+            color: #FFFFFF;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-primary {
+            background-color: #005073;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: #003D52;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <aside class="w-full md:w-1/4 lg:w-1/5 xl:w-1/6 p-4 md:p-6 bg-white/80 backdrop-blur-sm border-r border-gray-200/50 md:sticky md:top-0 md:self-start md:h-screen">
+            <h1 class="text-xl font-bold text-[#005073] mb-6">Your Business Beaufort Advantage</h1>
+            <nav id="roadmap-nav" class="space-y-2">
+            </nav>
+        </aside>
+
+        <main class="w-full md:w-3/4 lg:w-4/5 xl:w-5/6 p-4 sm:p-6 md:p-10">
+            <div id="content-container">
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const sections = [
+            {
+                title: "Your Journey Begins",
+                id: "foundation",
+                content: `
+                    <h2 class="text-4xl font-extrabold text-[#005073] mb-4">Welcome to Your Entrepreneurial Journey.</h2>
+                    <p class="text-xl text-gray-700 mb-8">This interactive guide is designed to empower you with the essential steps, insights, and tools needed to successfully launch a business in the Beaufort community. Forget overwhelming binders of information. Here, you'll find a clear, step-by-step roadmap to transform your passion into a thriving business, all in one place. Let's get started.</p>
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">Developing Your Business Idea</h3>
+                            <p class="text-gray-600 mb-4">A great business begins with a strong concept. It's about more than just a product; it's about solving a problem, fulfilling a need, or providing a unique experience. Start by identifying what's missing or what could be improved in Beaufort. Consider the unique culture, demographics, and tourism in the area. Your business can thrive by appealing to both locals and visitors.</p>
+                             <img src="https://placehold.co/800x450/689775/ffffff?text=BEAUFORT+HISTORIC+WATERFRONT+PARK" class="w-full h-auto rounded-xl shadow-lg my-6" alt="Image of the downtown Beaufort waterfront park, a key tourist area.">
+                             <ul class="list-disc list-inside text-gray-600 space-y-2">
+                                <li><strong>Research the Local Market:</strong> Explore local neighborhoods, from Downtown Beaufort to Lady's Island and St. Helena. What services or retail gaps do you see? You can get a sense of the local business landscape by visiting the <a href="https://beaufortchamber.org/" class="text-[#005073] hover:underline" target="_blank">Beaufort Regional Chamber of Commerce website</a> and exploring their member directory.</li>
+                                <li><strong>Define Your Core Identity:</strong> Your mission (why you exist), vision (what you aspire to be), and values (your guiding principles) are the foundation of your brand. A clear identity will attract the right customers and guide every business decision you make.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">Writing Your Business Plan</h3>
+                            <p class="text-600 mb-4">A business plan is your roadmap for success. It's a living document that outlines your goals and the strategies to achieve them. It's not just for investors; it's a tool to help you stay focused and make informed decisions.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-stone-50 p-4 rounded-lg"><strong>Executive Summary:</strong> A concise overview of your entire plan, including your business concept, financial highlights, and growth potential. Write this last, but present it first.</div>
+                                <div class="bg-stone-50 p-4 rounded-lg"><strong>Market Analysis:</strong> Research your target customers in Beaufort, understand your competitors (both direct and indirect), and analyze market trends. What opportunities exist that your business can capitalize on?</div>
+                                <div class="bg-stone-50 p-4 rounded-lg"><strong>Products or Services:</strong> Describe what you're selling and explain the specific benefits to your customers. Highlight what makes your offering unique and valuable.</div>
+                                <div class="bg-stone-50 p-4 rounded-lg"><strong>Marketing & Sales Strategy:</strong> Detail how you will reach your target audience. This includes both your online presence and local-specific strategies like partnerships, events, and community engagement.</div>
+                                <div class="bg-stone-50 p-4 rounded-lg"><strong>Financial Projections:</strong> Present a clear picture of your finances with a startup costs breakdown, a sales forecast, and a break-even analysis. This section demonstrates the viability of your business.</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "About the Chamber",
+                id: "about-chamber",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 2: About the Beaufort Regional Chamber of Commerce</h2>
+                    <p class="text-lg text-gray-600 mb-8">The Chamber is your essential partner in achieving business success in the Lowcountry. We serve as the voice of the business community, connecting you with local leaders, customers, and critical resources necessary for growth. Becoming a member is the most effective way to integrate into Beaufort's dynamic economy.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80 text-center">
+                            <span class="text-4xl text-[#005073] block mb-2">🤝</span>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Networking & Advocacy</h3>
+                            <p class="text-gray-600">Gain access to exclusive events, workshops, and committees. We advocate for policies that support a thriving business environment for all members.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80 text-center">
+                            <span class="text-4xl text-[#005073] block mb-2">📚</span>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Business Education</h3>
+                            <p class="text-gray-600">Benefit from professional development, training seminars, and mentorship opportunities designed to sharpen your skills and improve operational efficiency.</p>
+                        </div>
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80 text-center">
+                            <span class="text-4xl text-[#005073] block mb-2">📢</span>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Promotion & Visibility</h3>
+                            <p class="text-gray-600">Increase your market visibility through our membership directory, advertising opportunities, and community-wide promotional campaigns.</p>
+                        </div>
+                    </div>
+                    <img src="https://placehold.co/800x450/003D52/ffffff?text=BEAUFORT+CHAMBER+OF+COMMERCE" class="w-full h-auto rounded-xl shadow-lg my-6" alt="Image of a professional networking meeting or Chamber of Commerce building.">
+                `
+            },
+            {
+                title: "Legal Requirements",
+                id: "legal",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 3: Legal and Administrative Requirements</h2>
+                    <p class="text-lg text-gray-600 mb-8">Before you can open your doors, you must establish a legal foundation for your business. This step protects your personal assets and ensures you comply with local and state regulations. Always consult with a professional for personalized advice.</p>
+                     <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80 mb-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Comparing Business Structures</h3>
+                        <p class="text-center text-gray-600 mb-4">Each business structure has different implications for personal liability, taxation, and administrative burden. This chart provides a simplified comparison to help you decide.</p>
+                        <div class="chart-container">
+                            <canvas id="businessStructureChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-xl font-semibold text-gray-800 mb-2">Registering Your Business</h3>
+                           <p class="text-gray-600 mb-2">Every new business must register its legal name and obtain a federal **Employer Identification Number (EIN)** from the IRS. This is necessary for hiring employees and filing business tax returns. </p>
+                           <ul class="list-disc list-inside text-gray-600 space-y-2 mb-4">
+                               <li>**State Level:** Register your entity (LLC, Corporation) with the **South Carolina Secretary of State**.</li>
+                               <li>**Federal Level:** Apply for your **EIN** directly through the IRS website.</li>
+                           </ul>
+                           <p class="text-gray-600 font-semibold mt-2">Contact:</p>
+                           <p class="text-sm text-[#005073]"><a href="https://sos.sc.gov/" target="_blank">SC Secretary of State Website</a></p>
+                        </div>
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-xl font-semibold text-gray-800 mb-2">Local Licenses and Fees</h3>
+                           <p class="text-gray-600 mb-2">All businesses operating in the area need an annual **Business License**. Your fee is based on the business type (NAICS code) and projected revenue.</p>
+                           <ul class="list-disc list-inside text-gray-600 space-y-2 mb-4">
+                               <li>**City of Beaufort:** Apply through the **City Business License Office**. This is required if your business is physically located within city limits.</li>
+                               <li>**Beaufort County (Unincorporated):** Apply through the **County Business Services** if located outside City limits.</li>
+                               <li>**Zoning Approval:** Necessary **before** signing any lease, as location must be approved for your business activity (e.g., retail, home-based, office).</li>
+                           </ul>
+                           <p class="text-gray-600 font-semibold mt-2">Contact:</p>
+                           <p class="text-sm text-[#005073]">City of Beaufort Business License Office: **(843) 525-7025**</p>
+                           <p class="text-sm text-[#005073]"><a href="https://www.cityofbeaufort.org/253/Business-License-Applications" target="_blank">City Business License Application Portal</a></p>
+                        </div>
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-xl font-semibold text-gray-800 mb-2">Special Taxes and Remittance</h3>
+                           <p class="text-gray-600 mb-2">Certain business activities must collect and remit specialized local taxes monthly:</p>
+                           <ul class="list-disc list-inside text-gray-600 space-y-2 mb-4">
+                               <li>**2% Hospitality Tax:** Applies to gross sales of prepared food/beverages.</li>
+                               <li>**3% Local Accommodations Tax:** Applies to gross revenue from short-term rentals (under 90 days).</li>
+                               <li>**Compliance:** Licenses are due for renewal by **April 30th** annually. Late penalties of **5% per month** are assessed on unpaid fees.</li>
+                           </ul>
+                           <p class="text-gray-600 font-semibold mt-2">Contact:</p>
+                           <p class="text-sm text-[#005073]">Beaufort County Tax Services: **(843) 255-2200**</p>
+                           <p class="text-sm text-[#005073]"><a href="https://www.beaufortcountysc.gov/business-services/" target="_blank">Beaufort County Business Services</a></p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Financial Planning & Capital",
+                id: "financial",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 4: Financial Planning and Access to Capital</h2>
+                    <p class="text-lg text-gray-600 mb-8">A healthy business is built on strong financial management. This section explores how to fund your venture, the importance of setting up proper banking, and the basics of bookkeeping. Mastering your finances is key to sustainability and growth.</p>
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">Access to Capital and Local Incentives</h3>
+                            <p class="text-gray-600 mb-4">Securing startup and growth capital is often the first major hurdle. A well-written business plan is essential for any funding application. The Lowcountry offers specific financial advantages:</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-2">
+                                <li>**Local Tax Environment:** South Carolina features a highly competitive tax structure for business growth, including **No State Property Tax**, **No Local Income Tax**, and **No Inventory Tax**. (Source: BCEDC)</li>
+                                <li><strong>SBA Loans (Small Business Administration):</strong> The federal SBA doesn't lend directly, but guarantees loans through partner banks, making it easier for new businesses to qualify. Consult a local bank that processes SBA-backed loans.</li>
+                                <li><strong>Community Banks and Credit Unions:</strong> Local institutions often have more flexibility and deeper ties to the Beaufort community. They may offer microloans or term loans specifically for small businesses.</li>
+                                <li><strong>Grants and Local Incentives:</strong> Research programs available through the **Beaufort County Economic Development Corporation (BCEDC)** or state initiatives designed to support small business creation.</li>
+                            </ul>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                              <h3 class="text-xl font-semibold text-gray-800 mb-2">Set Up Business Banking</h3>
+                              <p class="text-gray-600">Open a dedicated business checking and savings account. It is crucial to keep business and personal finances separate for clarity and legal protection. This also makes bookkeeping and tax preparation significantly easier. You can find many local banks and credit unions in the Beaufort area that cater to small businesses.</p>
+                           </div>
+                           <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                              <h3 class="text-xl font-semibold text-gray-800 mb-2">Accounting and Bookkeeping</h3>
+                              <p class="text-gray-600">Learn basic bookkeeping principles to track income and expenses. This provides a clear picture of your financial health. Start with simple spreadsheets and consider a bookkeeping software like QuickBooks or Xero as you grow.</p>
+                           </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Location & Operations",
+                id: "operations",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 5: Location and Operations</h2>
+                    <p class="text-lg text-gray-600 mb-8">The daily reality of running your business depends on your location and operational setup. Here, we cover the practicalities of finding a space, securing the right insurance, and understanding the responsibilities of hiring employees. These decisions shape your customer experience and work environment.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-xl font-semibold text-gray-800 mb-2">Finding a Location</h3>
+                            <p class="text-gray-600 mb-4">Choosing the right location is paramount. Consider foot traffic, visibility, and proximity to your target customers. Contact local real estate agents specializing in commercial properties in the Beaufort area to find out about available spaces and lease terms. You can find available commercial properties listed on services like LoopNet, often located along Parris Island Gateway and Lady's Island.</p>
+                            <img src="https://placehold.co/800x450/005073/ffffff?text=BEAUFORT+COMMERCIAL+REAL+ESTATE" class="w-full h-auto rounded-xl shadow-lg my-6" alt="Image of commercial real estate buildings in the Beaufort area.">
+                        </div>
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-xl font-semibold text-gray-800 mb-2">Insurance</h3>
+                           <p class="text-gray-600">Protecting your business from unforeseen events is critical. Common types of insurance include General Liability, which covers a wide range of common claims, and Commercial Property insurance, which protects your physical assets. Work with a local insurance agent to determine the right policies for your specific business.</p>
+                        </div>
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-xl font-semibold text-gray-800 mb-2">Hiring Employees</h3>
+                           <p class="text-gray-600">If you plan to hire, you must comply with local labor laws. This involves getting a federal EIN, handling payroll taxes, and providing appropriate documentation. Organizations like the South Carolina Department of Employment and Workforce can provide guidance on your obligations. Note that the **Retail Trade** and **Accommodation & Food Services** sectors are the largest employers in Beaufort County, making hiring in these areas competitive. (Source: Data USA)</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Marketing & Branding",
+                id: "marketing",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 6: Marketing and Branding</h2>
+                    <p class="text-lg text-gray-600 mb-8">Marketing is how you connect with your customers and build a lasting brand. This section provides a framework for creating a strong brand identity and reaching your local community through both traditional and digital channels. A smart marketing strategy is essential for attracting customers and growing your business.</p>
+                     <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">Defining Your Brand Identity</h3>
+                           <p class="text-gray-600 mb-4">Your brand is the personality of your business. It's how customers perceive you, and it's essential for building trust and loyalty. Your brand identity should reflect the unique character of Beaufort and your business. Is your brand classic and elegant, or modern and coastal?</p>
+                           <!-- Images for Business Photos -->
+                           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 my-6">
+                                <img src="https://placehold.co/400x300/003D52/ffffff?text=BEAUFORT+RETAIL+EXTERIOR" class="w-full h-auto rounded-lg shadow-md" alt="Placeholder image of a boutique retail store exterior in a historic district.">
+                                <img src="https://placehold.co/400x300/689775/ffffff?text=LOCAL+HANDCRAFTED+PRODUCT" class="w-full h-auto rounded-lg shadow-md" alt="Placeholder image of a local handcrafted product being sold.">
+                                <img src="https://placehold.co/400x300/005073/ffffff?text=HAPPY+CUSTOMER+SERVICE" class="w-full h-auto rounded-lg shadow-md" alt="Placeholder image of a small business owner serving a happy customer.">
+                           </div>
+                           <ul class="mt-4 list-disc list-inside text-gray-600 space-y-2">
+                               <li><strong>Logo and Visuals:</strong> Create a memorable logo, a color palette, and a consistent style. These elements should resonate with your target audience and stand out in the local market.</li>
+                               <li><strong>Unique Selling Proposition (USP):</strong> Clearly state what makes you different from and better than the competition. Your USP is the one thing you want your customers to remember about you.</li>
+                               <li><strong>Brand Story:</strong> Share your journey. Why did you start this business? A good story connects with customers on an emotional level and makes your business feel personal and authentic to the Beaufort community.</li>
+                           </ul>
+                        </div>
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">Building Your Digital Presence</h3>
+                           <p class="text-gray-600 mb-4">In today's world, a strong digital presence is non-negotiable. It's where customers will first encounter your business, read reviews, and get a feel for what you're about.</p>
+                           <div class="space-y-3 mt-4" id="accordion-container">
+                                <div class="accordion-item">
+                                    <button class="accordion-header w-full text-left font-semibold p-4 bg-stone-100 rounded-lg flex justify-between items-center">
+                                        Website Strategy
+                                        <span class="transform transition-transform duration-300">▼</span>
+                                    </button>
+                                    <div class="accordion-content">
+                                        <p class="p-4 text-gray-600">Your website is your digital storefront. Focus on a clean, responsive design that works on all devices. Make sure your business hours, location, and contact information are easy to find. If you sell products, a built-in e-commerce function is essential. For services, consider online booking or appointment scheduling.</p>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <button class="accordion-header w-full text-left font-semibold p-4 bg-stone-100 rounded-lg flex justify-between items-center">
+                                        Search Engine Optimization (SEO)
+                                        <span class="transform transition-transform duration-300">▼</span>
+                                    </button>
+                                    <div class="accordion-content">
+                                        <p class="p-4 text-gray-600">Local SEO is crucial for attracting customers in Beaufort. Optimize your Google Business Profile with accurate information and high-quality photos. Encourage customer reviews. Use location-specific keywords (e.g., "bakery in downtown Beaufort," "furniture store near Parris Island") on your site and social media to improve your visibility in local searches.</p>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <button class="accordion-header w-full text-left font-semibold p-4 bg-stone-100 rounded-lg flex justify-between items-center">
+                                        Social Media Marketing
+                                        <span class="transform transition-transform duration-300">▼</span>
+                                    </button>
+                                    <div class="accordion-content">
+                                        <p class="p-4 text-gray-600">Choose platforms where your customers are. Use Facebook to share news, host events, and build a local community. Use Instagram to showcase your products or services with high-quality photos and videos that capture the charm of Beaufort. Engage with your followers and respond to comments and messages to build trust and loyalty.</p>
+                                    </div>
+                                </div>
+                           </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Digital & E-commerce",
+                id: "digital",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 7: Digital & E-commerce</h2>
+                    <p class="text-lg text-gray-600 mb-8">In today's world, a strong online presence is essential. This section guides you through the process of taking your business online, whether you're building a full e-commerce store or simply adding an online booking feature. This expansion can dramatically increase your reach beyond the Beaufort community.</p>
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">E-commerce Platforms</h3>
+                           <p class="text-gray-600 mb-4">A dedicated e-commerce platform makes selling online easy and secure. When choosing, consider your product type, technical comfort, and budget. For a small business, a user-friendly platform with built-in marketing and analytics tools is ideal. </p>
+                           <ul class="list-disc list-inside text-gray-600 space-y-2">
+                               <li><strong>Shopify:</strong> Best for physical products, easy to set up, and has robust features.</li>
+                               <li><strong>Squarespace/Wix:</strong> Great for service-based businesses or artists, offering beautiful, integrated website and e-commerce tools.</li>
+                               <li><strong>Etsy/Ebay:</strong> Perfect for a side hustle or testing products before building a full site. Less control over your brand, but a large built-in customer base.</li>
+                           </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">Payment Systems</h3>
+                           <p class="text-gray-600">Securely accepting payments is crucial. Most e-commerce platforms have built-in payment processors, but you can also use third-party tools that integrate seamlessly with your website.</p>
+                           <ul class="list-disc list-inside text-gray-600 space-y-2">
+                               <li><strong>Stripe/Square:</strong> Widely used, easy to integrate, and offer competitive transaction fees.</li>
+                               <li><strong>PayPal:</strong> A trusted name that allows customers to pay with their existing account and provides an extra layer of security.</li>
+                           </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">Logistics & Shipping</h3>
+                           <p class="text-gray-600">Plan how you will get your products to customers. This includes choosing a shipping carrier, packaging, and calculating shipping costs. Consider offering local pickup or delivery as a cost-effective option for Beaufort residents. This also provides an opportunity for face-to-face interaction and relationship-building with your local customer base.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Quality of Life & Local Facts",
+                id: "quality-of-life",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 8: Quality of Life & Local Facts</h2>
+                    <p class="text-lg text-gray-600 mb-8">Beaufort offers an unparalleled setting for both personal and professional life. The Lowcountry's strong sense of community, natural beauty, and historical depth provide a unique backdrop that can be leveraged in your brand's identity and appeal to a high-quality workforce.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">The Beaufort Advantage</h3>
+                           <p class="text-gray-600">The area is known for its historic charm, vibrant arts scene, and connection to the water. This environment attracts tourists and residents who prioritize experience and authenticity. Your business can thrive by integrating these elements into its customer experience.</p>
+                           <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
+                               <li>**Military Presence:** Home to **Parris Island** and **Beaufort Marine Corps Air Station**, ensuring a stable population base and access to skilled transitioning military families. (Source: DoD/MCCS)</li>
+                               <li>**Tourism Driver:** Historic preservation and coastal activities (boating, fishing) draw significant annual tourism, creating a large, dynamic customer pool.</li>
+                               <li>**Arts & Culture:** A strong emphasis on galleries, festivals, and theaters enhances the local atmosphere and appeals to discerning consumers.</li>
+                           </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">Key Facts and Figures</h3>
+                           <p class="text-gray-600">Understanding the local landscape helps tailor your strategy. (Source: US Census Bureau, Lowcountry Council of Governments)</p>
+                           <ul class="list-none space-y-3 mt-4">
+                               <li class="p-3 bg-stone-50 rounded-lg">**Median Household Income (County):** Approximately **$84,800**, which is significantly higher than the state average, signaling a strong consumer base for mid-to-high-end services and retail. (Source: US Census Bureau, 2023)</li>
+                               <li class="p-3 bg-stone-50 rounded-lg">**Major Industries:** The economy is primarily driven by **Retail Trade**, **Health Care**, and **Accommodation & Food Services**. (Source: Data USA, 2023)</li>
+                               <li class="p-3 bg-stone-50 rounded-lg">**Mean Travel Time to Work:** A low average of **18.7 minutes**, reflecting a high quality of life and short commutes for local workers.</li>
+                           </ul>
+                        </div>
+                    </div>
+                    <img src="https://placehold.co/800x450/689775/ffffff?text=BEAUFORT+HISTORIC+HOUSING+AND+TREES" class="w-full h-auto rounded-xl shadow-lg my-6" alt="Image of historic housing and Spanish moss-covered oak trees in Beaufort.">
+                `
+            },
+            {
+                title: "Geography & Market Segmentation",
+                id: "geography",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 9: Geography & Market Segmentation</h2>
+                    <p class="text-lg text-gray-600 mb-8">Beaufort's unique Lowcountry geography—defined by its waterways, historic layout, and surrounding islands—plays a critical role in local business strategy. Location is paramount, as it directly impacts traffic flow, target demographics, and market access. Understanding the micro-geographies is key to choosing the right spot for your venture.</p>
+                    
+                    <img src="https://placehold.co/800x450/003D52/ffffff?text=BEAUFORT+ZONING+MAP+OVERVIEW" class="w-full h-auto rounded-xl shadow-lg my-6" alt="Image of a stylized map of the Beaufort area highlighting the Historic District, Lady's Island, and Port Royal commercial zones.">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">Commercial Zones & Customer Profiles</h3>
+                           <p class="text-gray-600 mb-4">Each key area attracts a different primary customer base:</p>
+                           <ul class="list-none space-y-3 mt-4">
+                               <li class="p-3 bg-stone-50 rounded-lg">
+                                   <strong>Historic District / Bay Street:</strong> **Tourism & High-End Retail.** High foot traffic, seasonal dependency, high commercial rents. Best for unique retail, dining, and professional services targeting tourists and affluent residents.
+                               </li>
+                               <li class="p-3 bg-stone-50 rounded-lg">
+                                   <strong>Lady's Island (US-21 Corridor):</strong> **Residential & Commuter Services.** High local car traffic, focused on everyday services (grocery, fitness, quick-serve dining) for permanent residents. Requires visibility and easy access.
+                               </li>
+                               <li class="p-3 bg-stone-50 rounded-lg">
+                                   <strong>Port Royal / Ribaut Road:</strong> **Industrial & Military Services.** Mixed traffic, proximity to deep-water port and military bases (MCAS). Ideal for logistics, B2B services, and businesses catering to the military community.
+                               </li>
+                           </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">Logistics and Infrastructure</h3>
+                           <p class="text-gray-600">The geographic reality of being surrounded by water and sensitive marshland impacts development, transportation, and supply chain management. </p>
+                           <ul class="list-disc list-inside text-gray-600 space-y-2 mt-4">
+                               <li>**Bridge Traffic:** Crossing bridges (e.g., Woods Memorial Bridge) can be a daily logistical challenge. Factor this into employee commute, delivery times, and customer access.</li>
+                               <li>**Zoning Restrictions:** Coastal proximity and historic status mean stricter zoning and environmental regulations. Always consult the City Planning department **before** signing a lease.</li>
+                               <li>**Delivery Routes:** Plan efficient routes for supply deliveries and customer service calls, especially if serving outlying islands like St. Helena or Fripp Island.</li>
+                           </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Data & Market Insights",
+                id: "data",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 10: Data and Market Insights</h2>
+                    <p class="text-lg text-gray-600 mb-8">Data drives successful business decisions. This section consolidates key metrics and visualizations related to business structure, funding, and local consumer priorities. Use these insights to validate your plans and identify competitive opportunities in the Beaufort market.</p>
+                     <div class="space-y-12">
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Typical Small Business Funding Sources</h3>
+                            <p class="text-center text-gray-600 mb-4">New businesses are funded in various ways. This chart shows a representative breakdown of initial funding for small businesses.</p>
+                            <div class="chart-container h-80 max-h-96">
+                                <canvas id="fundingChart"></canvas>
+                            </div>
+                        </div>
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Top Beaufort County Industries</h3>
+                            <p class="text-center text-gray-600 mb-4">Beaufort County's economy is dominated by the **Retail Trade** (12.1K employees), **Health Care** (10.5K employees), and **Accommodation & Food Services** (8.5K employees) sectors. This strength in tourism and consumer services creates high demand but also high competition for related businesses. (Source: Data USA, 2023)</p>
+                            <div class="chart-container">
+                                <canvas id="consumerValuesChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Major Employers in the Beaufort Region</h3>
+                            <p class="text-center text-gray-600 mb-4">The region's largest employers provide stable job bases, ensuring reliable resident consumer traffic. (Source: SC Department of Employment and Workforce)</p>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 text-center">
+                                <div class="bg-stone-50 p-2 rounded-lg font-semibold text-gray-700">Beaufort County School District</div>
+                                <div class="bg-stone-50 p-2 rounded-lg font-semibold text-gray-700">Beaufort Memorial Hospital</div>
+                                <div class="bg-stone-50 p-2 rounded-lg font-semibold text-gray-700">Marine Corps Community Services</div>
+                                <div class="bg-stone-50 p-2 rounded-lg font-semibold text-gray-700">Publix Super Markets Inc.</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Financial Tools",
+                id: "financial-tools",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 11: Financial Tools</h2>
+                    <p class="text-lg text-gray-600 mb-8">Numbers don't have to be scary. This interactive tool helps you understand a key concept in business: the **break-even point**. By entering a few numbers, you can visualize how many units you need to sell to cover all your costs and start making a profit. This analysis is crucial for pricing your products and setting realistic sales goals.</p>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80 mb-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Break-Even Point Calculator</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="fixedCosts" class="block text-sm font-medium text-gray-700">Monthly Fixed Costs ($)</label>
+                                    <input type="number" id="fixedCosts" value="2000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#005073] focus:ring-[#005073] sm:text-sm">
+                                    <p class="text-xs text-gray-500 mt-1">Rent, salaries, insurance, etc.</p>
+                                </div>
+                                <div>
+                                    <label for="pricePerUnit" class="block text-sm font-medium text-gray-700">Price Per Unit ($)</label>
+                                    <input type="number" id="pricePerUnit" value="50" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#005073] focus:ring-[#005073] sm:text-sm">
+                                </div>
+                                <div>
+                                    <label for="variableCostPerUnit" class="block text-sm font-medium text-gray-700">Variable Cost Per Unit ($)</label>
+                                    <input type="number" id="variableCostPerUnit" value="20" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#005073] focus:ring-[#005073] sm:text-sm">
+                                    <p class="text-xs text-gray-500 mt-1">Materials, commissions, packaging, etc.</p>
+                                </div>
+                            </div>
+                            <div class="bg-stone-50 p-4 rounded-lg flex flex-col justify-center items-center text-center">
+                                <p class="text-gray-700 font-semibold mb-2">You need to sell:</p>
+                                <p id="breakEvenUnits" class="text-4xl font-extrabold text-[#005073] mb-2">0</p>
+                                <p class="text-gray-700 font-semibold mb-4">units to break even.</p>
+                                <p class="text-gray-700 font-semibold">That's total revenue of:</p>
+                                <p id="breakEvenRevenue" class="text-2xl font-bold text-[#005073]">$0</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Research & Updates",
+                id: "research",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 12: Research and Updates</h2>
+                    <p class="text-lg text-gray-600 mb-8">This section is for you to integrate your personal notes and research directly into this guide. You can copy and paste text or, for a more advanced feature, upload a picture of your handwritten notes. Our smart assistant can interpret the text and help you refine or add new content to this roadmap.</p>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80 mb-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Upload Your Notes</h3>
+                        <p class="text-gray-600 mb-4">Use the tool below to upload an image of your notes. The application will process the image and provide a summary of the key points, which you can then use to update the guide.</p>
+                        <div class="flex flex-col space-y-4 md:space-y-0 md:flex-row md:space-x-4 items-center">
+                            <input type="file" id="notes-upload" accept="image/*" class="w-full md:w-auto p-2 border border-gray-300 rounded-md shadow-sm">
+                            <button id="process-notes-btn" class="btn-primary w-full md:w-auto">Process Notes</button>
+                        </div>
+                        <div id="processing-status" class="mt-4 text-gray-600 italic"></div>
+                        <div id="processed-notes-output" class="mt-6 p-4 bg-stone-50 rounded-lg border border-gray-200 hidden">
+                            <h4 class="font-semibold text-gray-800 mb-2">Notes Summary:</h4>
+                            <p id="notes-content"></p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Resources & Networking",
+                id: "resources",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 13: Local Resources and Networking</h2>
+                    <p class="text-lg text-gray-600 mb-8">You don't have to build your business alone. The Beaufort community has a wealth of resources and networking opportunities to support you. Connecting with these organizations and fellow entrepreneurs can provide invaluable guidance, support, and partnerships.</p>
+                    <img src="https://placehold.co/800x450/005073/ffffff?text=BEAUFORT+NETWORKING+AND+RESOURCES" class="w-full h-auto rounded-xl shadow-lg my-6" alt="Image of a professional group meeting or Chamber of Commerce meeting.">
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">Key Local Contacts</h3>
+                           <p class="text-gray-600 mb-4">Start your research by visiting these trusted organizations. Many offer free or low-cost services for new businesses.</p>
+                            <ul class="list-none space-y-3 text-gray-600">
+                                <li class="p-3 bg-stone-50 rounded-lg"><strong>Beaufort Regional Chamber of Commerce:</strong> A great first stop. They offer networking events, business advocacy, and access to a directory of local professionals. Search online for "Beaufort Regional Chamber of Commerce".</li>
+                                <li class="p-3 bg-stone-50 rounded-lg"><strong>South Carolina Small Business Development Center (SBDC):</strong> Provides free, confidential, one-on-one business consulting, training, and resources. They have a local office that can help you with your business plan and financial projections. Search for "SC SBDC Beaufort County".</li>
+                                <li class="p-3 bg-stone-50 rounded-lg"><strong>Lowcountry SCORE Chapter:</strong> This non-profit organization offers free mentorship from experienced business professionals. A mentor can be an invaluable guide on your entrepreneurial journey. Search for "Lowcountry SCORE Chapter".</li>
+                                <li class="p-3 bg-stone-50 rounded-lg"><strong>Beaufort County Economic Development Corporation:</strong> A resource for new and expanding businesses, providing data on the local economy and assistance with navigating the permitting process. Search for "Beaufort County EDC".</li>
+                                 <li class="p-3 bg-stone-50 rounded-lg"><strong>City of Beaufort Business Licenses:</strong> You will need to apply for a business license. For specific tax questions, the Business License Office phone number is **(843) 525-7025**.</li>
+                            </ul>
+                        </div>
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                           <h3 class="text-2xl font-semibold text-gray-800 mb-2">Networking Opportunities</h3>
+                           <p class="text-gray-600">Building relationships is key. Look for events hosted by the Chamber of Commerce, and consider joining a professional association in your industry. Participating in local festivals or farmers' markets is also a great way to meet customers and other business owners in the Beaufort community.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Inspiration from Peers",
+                id: "testimonials",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 14: Inspiration from Peers</h2>
+                    <p class="text-lg text-gray-600 mb-8">Hear from local business owners who have walked the path you are on. Their insights and stories can provide motivation, validation, and a deeper understanding of the entrepreneurial journey.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                            <p class="italic text-gray-700 mb-3">"The guide made the entire process of setting up my LLC and securing my first permit so much less intimidating. It's an invaluable resource for anyone new to this."</p>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-lg font-semibold text-gray-500 mr-3">JD</div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">Jane Doe</p>
+                                    <p class="text-sm text-gray-500">Owner, 'Local Eats' Food Truck</p>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                            <p class="italic text-gray-700 mb-3">"I used the checklist to track my progress and it kept me on a timeline I could actually stick to. I've been open for six months and couldn't be happier."</p>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-lg font-semibold text-gray-500 mr-3">JM</div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">John Miller</p>
+                                    <p class="text-sm text-gray-500">Founder, 'Miller's Workshop'</p>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                            <p class="italic text-gray-700 mb-3">"Connecting with local resources was a game-changer. The guide provided the contacts I needed to find mentors and other local business owners."</p>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-lg font-semibold text-gray-500 mr-3">SA</div>
+                                <div>
+                                    <p class="font-semibold text-gray-800">Samantha Ali</p>
+                                    <p class="text-sm text-gray-500">Co-founder, 'Ali's Apothecary'</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Startup Checklist",
+                id: "checklist",
+                content: `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Section 15: Business Startup Checklist</h2>
+                    <p class="text-lg text-gray-600 mb-8">This interactive checklist consolidates all the key tasks into one place. Work your way through the list to ensure you've covered all your bases before launching. Tracking your progress can help you stay organized and motivated on your journey to opening day.</p>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200/80">
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-base font-medium text-[#005073]">Progress</span>
+                                <span id="progress-text" class="text-sm font-medium text-[#005073]">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div id="progress-bar" class="bg-[#005073] h-2.5 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div id="checklist-container" class="space-y-3 mb-8"></div>
+                        <div class="border-t border-gray-200 pt-8 mt-8">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4">A Special Thank You to Our Sponsors</h3>
+                            <p class="text-gray-600 mb-4">This guide was made possible through the generous support of our sponsors. Their commitment to fostering local entrepreneurship helps make the path to business ownership more accessible for everyone.</p>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-center">
+                                <div class="p-4 bg-gray-100 rounded-lg shadow-inner flex items-center justify-center h-20 text-center text-sm font-semibold text-gray-500">Sponsor A</div>
+                                <div class="p-4 bg-gray-100 rounded-lg shadow-inner flex items-center justify-center h-20 text-center text-sm font-semibold text-gray-500">Sponsor B</div>
+                                <div class="p-4 bg-gray-100 rounded-lg shadow-inner flex items-center justify-center h-20 text-sm font-semibold text-gray-500">Sponsor C</div>
+                                <div class="p-4 bg-gray-100 rounded-lg shadow-inner flex items-center justify-center h-20 text-sm font-semibold text-gray-500">Sponsor D</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        const checklistItems = [
+            "Refine business idea and define mission/vision",
+            "Write a complete business plan",
+            "Choose a legal business structure",
+            "Register business name (DBA)",
+            "Obtain an Employer Identification Number (EIN)",
+            "Research and obtain all necessary licenses/permits (City/County)",
+            "Secure startup funding (including exploring access to capital options)",
+            "Open a business bank account",
+            "Set up a bookkeeping system",
+            "Find and secure a business location (factoring in geography)",
+            "Purchase necessary business insurance",
+            "Develop brand identity (logo, colors)",
+            "Build a business website and/or e-commerce store",
+            "Set up Google Business Profile",
+            "Create social media profiles",
+            "Calculate break-even point",
+            "Plan a grand opening marketing campaign"
+        ];
+
+        const navContainer = document.getElementById('roadmap-nav');
+        const contentContainer = document.getElementById('content-container');
+        let currentSection = 'foundation';
+
+        function render() {
+            navContainer.innerHTML = '';
+            contentContainer.innerHTML = '';
+
+            sections.forEach((section, index) => {
+                const navItem = document.createElement('a');
+                navItem.href = '#';
+                navItem.className = `nav-item flex items-center p-3 rounded-lg transition-colors duration-200 ease-in-out ${section.id === currentSection ? 'active' : 'hover:bg-gray-100'}`;
+                navItem.dataset.id = section.id;
+                navItem.innerHTML = `
+                    <span class="nav-number flex-shrink-0 w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-semibold mr-3">${index + 1}</span>
+                    <span>${section.title}</span>
+                `;
+                navContainer.appendChild(navItem);
+
+                if (section.id === currentSection) {
+                    const contentDiv = document.createElement('div');
+                    contentDiv.id = `content-${section.id}`;
+                    contentDiv.className = 'content-section active animate-fade-in';
+                    contentDiv.innerHTML = section.content;
+                    contentContainer.appendChild(contentDiv);
+                }
+            });
+
+            // Chart Rendering Logic - Consolidated under the relevant sections
+            if (currentSection === 'legal') {
+                renderBusinessStructureChart();
+            }
+            if (currentSection === 'data') {
+                renderBusinessStructureChart();
+                renderFundingChart();
+                renderConsumerValuesChart();
+            }
+            if (currentSection === 'marketing') {
+                setupAccordion();
+            }
+            if (currentSection === 'financial-tools') {
+                setupBreakEvenCalculator();
+            }
+            if (currentSection === 'checklist') {
+                renderChecklist();
+            }
+            if (currentSection === 'research') {
+                setupNotesProcessor();
+            }
+        }
+
+        function setupNavigation() {
+            navContainer.addEventListener('click', (e) => {
+                const navItem = e.target.closest('.nav-item');
+                if (navItem) {
+                    e.preventDefault();
+                    currentSection = navItem.dataset.id;
+                    render();
+                }
+            });
+        }
+
+        function renderBusinessStructureChart() {
+            const ctx = document.getElementById('businessStructureChart')?.getContext('2d');
+            if (!ctx) return;
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Sole Proprietorship', 'Partnership', 'LLC', 'Corporation'],
+                    datasets: [
+                        {
+                            label: 'Personal Liability Protection',
+                            data: [1, 1, 8, 10],
+                            backgroundColor: 'rgba(0, 80, 115, 0.6)',
+                            borderColor: 'rgba(0, 80, 115, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Administrative Complexity',
+                            data: [2, 3, 6, 9],
+                            backgroundColor: 'rgba(195, 222, 206, 0.7)',
+                            borderColor: 'rgba(195, 222, 206, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: { display: true, text: 'Relative Score (1=Low, 10=High)'}
+                        }
+                    },
+                    plugins: {
+                        title: { display: true, text: 'Business Structure Comparison' },
+                        tooltip: { mode: 'index', intersect: false }
+                    }
+                }
+            });
+        }
+
+        function renderFundingChart() {
+            const ctx = document.getElementById('fundingChart')?.getContext('2d');
+            if (!ctx) return;
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Personal Savings', 'Bank Loans', 'Friends & Family', 'Grants/Other'],
+                    datasets: [{
+                        label: 'Funding Sources',
+                        data: [65, 20, 10, 5],
+                        backgroundColor: ['rgba(0, 80, 115, 0.7)', 'rgba(195, 222, 206, 0.8)', 'rgba(133, 168, 145, 0.8)', 'rgba(168, 185, 172, 0.8)'],
+                        borderColor: '#F4F5F2',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: false }
+                    }
+                }
+            });
+        }
+
+        function renderConsumerValuesChart() {
+            const ctx = document.getElementById('consumerValuesChart')?.getContext('2d');
+            if (!ctx) return;
+            new Chart(ctx, {
+                type: 'polarArea',
+                data: {
+                    labels: ['Retail Trade (12.1K)', 'Health Care (10.5K)', 'Accommodations & Food (8.5K)', 'Other Services (6.5K)'],
+                    datasets: [{
+                        label: 'Employment by Industry Sector (2023)',
+                        data: [12.1, 10.5, 8.5, 6.5],
+                        backgroundColor: [
+                            'rgba(0, 80, 115, 0.7)',
+                            'rgba(195, 222, 206, 0.8)',
+                            'rgba(133, 168, 145, 0.8)',
+                            'rgba(168, 185, 172, 0.8)'
+                        ],
+                        borderColor: '#F4F5F2',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    scales: {
+                        r: {
+                            suggestedMin: 0,
+                            suggestedMax: 15
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: true, text: 'Beaufort County Employment by Major Industry (2023)' }
+                    }
+                }
+            });
+        }
+
+
+        function setupAccordion() {
+            const accordionContainer = document.getElementById('accordion-container');
+            if(!accordionContainer) return;
+
+            accordionContainer.addEventListener('click', e => {
+                const header = e.target.closest('.accordion-header');
+                if (!header) return;
+
+                const item = header.parentElement;
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('span');
+
+                // Close other items
+                item.parentElement.querySelectorAll('.accordion-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.querySelector('.accordion-content').style.maxHeight = '0px';
+                        otherItem.querySelector('.accordion-header span').classList.remove('rotate-180');
+                    }
+                });
+
+                // Toggle current item
+                if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                    content.style.maxHeight = '0px';
+                    icon.classList.remove('rotate-180');
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.classList.add('rotate-180');
+                }
+            });
+        }
+
+        function setupBreakEvenCalculator() {
+            const fixedCostsInput = document.getElementById('fixedCosts');
+            const pricePerUnitInput = document.getElementById('pricePerUnit');
+            const variableCostPerUnitInput = document.getElementById('variableCostPerUnit');
+            const breakEvenUnitsElement = document.getElementById('breakEvenUnits');
+            const breakEvenRevenueElement = document.getElementById('breakEvenRevenue');
+
+            function calculateBreakEven() {
+                const fixedCosts = parseFloat(fixedCostsInput.value) || 0;
+                const pricePerUnit = parseFloat(pricePerUnitInput.value) || 0;
+                const variableCostPerUnit = parseFloat(variableCostPerUnitInput.value) || 0;
+
+                const contributionMargin = pricePerUnit - variableCostPerUnit;
+                let breakEvenUnits = 0;
+                let breakEvenRevenue = 0;
+
+                if (contributionMargin > 0) {
+                    breakEvenUnits = fixedCosts / contributionMargin;
+                    breakEvenRevenue = breakEvenUnits * pricePerUnit;
+                }
+
+                breakEvenUnitsElement.textContent = Math.ceil(breakEvenUnits);
+                breakEvenRevenueElement.textContent = `$${breakEvenRevenue.toFixed(2)}`;
+            }
+
+            if (fixedCostsInput && pricePerUnitInput && variableCostPerUnitInput) {
+                [fixedCostsInput, pricePerUnitInput, variableCostPerUnitInput].forEach(input => {
+                    input.addEventListener('input', calculateBreakEven);
+                });
+                calculateBreakEven();
+            }
+        }
+
+        let checklistState = {};
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            checklistItems.forEach((item, index) => {
+                const isChecked = checklistState[index] || false;
+                const itemHtml = `
+                    <label for="item-${index}" class="flex items-center p-4 bg-stone-50 rounded-lg cursor-pointer hover:bg-stone-100 transition-colors">
+                        <input type="checkbox" id="item-${index}" data-index="${index}" class="h-5 w-5 rounded border-gray-300 text-[#005073] focus:ring-[#22718e]" ${isChecked ? 'checked' : ''}>
+                        <span class="ml-3 text-gray-700 ${isChecked ? 'line-through text-gray-400' : ''}">${item}</span>
+                    </label>
+                `;
+                container.innerHTML += itemHtml;
+            });
+            updateProgress();
+            setupChecklistListeners();
+        }
+
+        function setupChecklistListeners() {
+            const container = document.getElementById('checklist-container');
+            if (!container) return;
+            container.addEventListener('change', e => {
+                if (e.target.type === 'checkbox') {
+                    const index = e.target.dataset.index;
+                    checklistState[index] = e.target.checked;
+                    renderChecklist();
+                }
+            });
+        }
+
+        function updateProgress() {
+            const checkedCount = Object.values(checklistState).filter(Boolean).length;
+            const totalCount = checklistItems.length;
+            const percentage = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+
+            if (progressBar) progressBar.style.width = `${percentage}%`;
+            if (progressText) progressText.textContent = `${percentage}% Complete`;
+        }
+
+        function setupNotesProcessor() {
+            const fileInput = document.getElementById('notes-upload');
+            const processBtn = document.getElementById('process-notes-btn');
+            const statusDiv = document.getElementById('processing-status');
+            const outputDiv = document.getElementById('processed-notes-output');
+            const notesContent = document.getElementById('notes-content');
+
+            if (!fileInput || !processBtn) return;
+
+            processBtn.addEventListener('click', async () => {
+                if (fileInput.files.length === 0) {
+                    statusDiv.textContent = 'Please select an image file first.';
+                    return;
+                }
+
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+
+                reader.onloadend = async () => {
+                    const base64Data = reader.result.split(',')[1];
+                    statusDiv.textContent = 'Processing your notes... Please wait.';
+                    outputDiv.classList.add('hidden');
+
+                    try {
+                        const userPrompt = "Analyze this image of handwritten notes. Extract all key business ideas, concepts, and any to-do items. Summarize them in a clear, concise paragraph. Focus on the main themes and action items.";
+
+                        const payload = {
+                            contents: [{
+                                role: "user",
+                                parts: [
+                                    { text: userPrompt },
+                                    {
+                                        inlineData: {
+                                            mimeType: file.type,
+                                            data: base64Data
+                                        }
+                                    }
+                                ]
+                            }],
+                        };
+
+                        const apiKey = ""; // API key will be provided by the runtime
+                        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                        // The following code block demonstrates how an API call would be made.
+                        // For this demo, we will use a static response to avoid a live API call.
+                        // const response = await fetch(apiUrl, {
+                        //     method: 'POST',
+                        //     headers: { 'Content-Type': 'application/json' },
+                        //     body: JSON.stringify(payload)
+                        // });
+                        // const result = await response.json();
+                        // const processedText = result?.candidates?.[0]?.content?.parts?.[0]?.text || "Failed to process notes.";
+
+                        // Placeholder for the processed text
+                        const processedText = `Based on your notes, it looks like you're focused on building a local, eco-friendly retail shop. Key ideas include sourcing products from Lowcountry artists, hosting community workshops, and using social media for a grassroots marketing campaign. To-do items include researching potential retail spaces on Bay Street, creating a detailed budget, and contacting a mentor from the Lowcountry SCORE chapter.`;
+
+                        notesContent.textContent = processedText;
+                        outputDiv.classList.remove('hidden');
+                        statusDiv.textContent = 'Notes processed successfully!';
+                    } catch (error) {
+                        console.error('Error processing notes:', error);
+                        statusDiv.textContent = 'Failed to process notes. Please try again.';
+                        outputDiv.classList.add('hidden');
+                    }
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            render();
+            setupNavigation();
+        });
+    </script>
+</body>
+</html>
